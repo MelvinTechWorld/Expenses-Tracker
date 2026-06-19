@@ -1,0 +1,458 @@
+/* ============================================
+   CSS Variables & Theme
+   ============================================ */
+:root {
+  --primary: #008751;
+  --primary-dark: #006b41;
+  --primary-light: #e8f5ed;
+  --accent: #f5a623;
+  --danger: #e74c3c;
+  --danger-hover: #c0392b;
+  --text-dark: #1a1a2e;
+  --text-muted: #6b7280;
+  --bg: #f0f4f0;
+  --white: #ffffff;
+  --border: #d1d5db;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.25s ease;
+  --font: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* ============================================
+   Container
+   ============================================ */
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   App Header
+   ============================================ */
+.app-header {
+  text-align: center;
+  margin-bottom: 28px;
+  padding: 28px 20px 20px;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+}
+
+.naira-icon {
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+/* ============================================
+   Card Component
+   ============================================ */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 28px;
+  margin-bottom: 22px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+/* ============================================
+   Summary Cards
+   ============================================ */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.summary-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: box-shadow var(--transition), transform var(--transition);
+  border-left: 5px solid var(--primary);
+}
+
+.summary-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.summary-card.count-card {
+  border-left-color: var(--accent);
+}
+
+.summary-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.summary-value {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* ============================================
+   Form
+   ============================================ */
+.form-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 160px;
+}
+
+.btn-group {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 0.95rem;
+  font-family: var(--font);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  background: var(--white);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 135, 81, 0.12);
+}
+
+.form-group input.input-error {
+  border-color: var(--danger);
+}
+
+.error-message {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--danger);
+  min-height: 20px;
+  margin-top: 3px;
+}
+
+/* Submit Button */
+#addBtn {
+  padding: 11px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: var(--font);
+  color: var(--white);
+  background: var(--primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+#addBtn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 135, 81, 0.3);
+}
+
+#addBtn:active {
+  transform: scale(0.97);
+}
+
+/* ============================================
+   Search / Filter
+   ============================================ */
+.filter-card {
+  padding: 16px 28px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+}
+
+.search-group {
+  flex: 1;
+}
+
+/* ============================================
+   Empty State
+   ============================================ */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px 30px;
+}
+
+.empty-icon {
+  font-size: 3.2rem;
+  margin-bottom: 10px;
+  opacity: 0.6;
+}
+
+.empty-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.empty-hint {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+/* ============================================
+   Expense Table
+   ============================================ */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.expense-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.expense-table thead {
+  background: var(--primary-light);
+}
+
+.expense-table th {
+  padding: 12px 10px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--primary-dark);
+  border-bottom: 2px solid var(--primary);
+}
+
+.expense-table th:first-child,
+.expense-table td:first-child {
+  width: 40px;
+  text-align: center;
+}
+
+.expense-table th:nth-child(3),
+.expense-table td:nth-child(3) {
+  text-align: right;
+}
+
+.expense-table th:last-child,
+.expense-table td:last-child {
+  text-align: center;
+  width: 80px;
+}
+
+.expense-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+.expense-table tbody tr {
+  transition: background var(--transition);
+}
+
+.expense-table tbody tr:hover {
+  background: #fafcfa;
+}
+
+.expense-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Delete Button */
+.delete-btn {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font);
+  color: var(--white);
+  background: var(--danger);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.delete-btn:hover {
+  background: var(--danger-hover);
+  transform: scale(1.04);
+}
+
+.delete-btn:active {
+  transform: scale(0.95);
+}
+
+/* Highlight for search matches (subtle pulse) */
+.highlight-row {
+  animation: fadeHighlight 1.2s ease;
+}
+
+@keyframes fadeHighlight {
+  0% { background: rgba(0, 135, 81, 0.12); }
+  100% { background: transparent; }
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.app-footer {
+  text-align: center;
+  padding: 20px 0 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 640px) {
+  body {
+    padding: 12px;
+  }
+
+  .app-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .card {
+    padding: 18px 16px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .summary-value {
+    font-size: 1.5rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .form-group {
+    min-width: 100%;
+  }
+
+  .btn-group {
+    width: 100%;
+  }
+
+  #addBtn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+  }
+
+  .expense-table {
+    font-size: 0.82rem;
+  }
+
+  .expense-table th,
+  .expense-table td {
+    padding: 10px 6px;
+  }
+
+  .expense-table th:nth-child(4),
+  .expense-table td:nth-child(4) {
+    display: none;
+  }
+
+  .filter-card {
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .expense-table th:nth-child(1),
+  .expense-table td:nth-child(1) {
+    display: none;
+  }
+}

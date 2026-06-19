@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker - Nigeria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <h1><span class="naira-icon">&#8358;</span> Expense Tracker</h1>
+      <p class="subtitle">Track your daily spending in Naira</p>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="summary">
+      <div class="summary-card total-card">
+        <span class="summary-label">Total Expenses</span>
+        <span class="summary-value" id="totalAmount">&#8358;0.00</span>
+      </div>
+      <div class="summary-card count-card">
+        <span class="summary-label">Expense Count</span>
+        <span class="summary-value" id="expenseCount">0</span>
+      </div>
+    </section>
+
+    <!-- Add Expense Form -->
+    <section class="card form-card">
+      <h2 class="card-title">Add New Expense</h2>
+      <form id="expenseForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="expenseName">Expense Name</label>
+            <input
+              type="text"
+              id="expenseName"
+              placeholder="e.g. Transport, Food"
+              autocomplete="off"
+            >
+            <span class="error-message" id="nameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="expenseAmount">Amount (&#8358;)</label>
+            <input
+              type="number"
+              id="expenseAmount"
+              placeholder="e.g. 1500"
+              min="0"
+              step="0.01"
+            >
+            <span class="error-message" id="amountError"></span>
+          </div>
+          <div class="form-group btn-group">
+            <button type="submit" id="addBtn">+ Add Expense</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Search / Filter -->
+    <section class="card filter-card">
+      <div class="filter-row">
+        <div class="form-group search-group">
+          <label for="searchInput">Search Expenses</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Type to filter..."
+            autocomplete="off"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Expense List -->
+    <section class="card list-card">
+      <h2 class="card-title">Expense List</h2>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">&#128176;</div>
+        <p class="empty-text">No expenses added yet.</p>
+        <p class="empty-hint">Start tracking your spending today!</p>
+      </div>
+
+      <!-- Expenses Table -->
+      <div class="table-wrapper">
+        <table class="expense-table" id="expenseTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Amount</th>
+              <th>Date &amp; Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="expenseList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 Expense Tracker. Built with &#9829; for Nigeria.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
